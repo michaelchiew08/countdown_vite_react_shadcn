@@ -202,10 +202,10 @@ const Fireworks = ({ isActive }: { isActive: boolean }) => {
       ))}
 
       {/* Celebration text */}
-      <div className="absolute inset-0 flex items-center justify-center">
+      <div className="absolute inset-0 flex items-center justify-center backdrop-blur-sm">
         <div className="text-center animate-bounce">
-          <h2 className="text-5xl md:text-7xl lg:text-9xl font-bold text-gradient animate-pulse-glow">
-            🎉 Happy New Year! 🎉
+          <h2 className="text-5xl md:text-7xl lg:text-9xl font-bold animate-pulse-glow">
+            Happy New Year! 🎉🎉
           </h2>
           <p className="text-2xl md:text-4xl text-primary-foreground mt-4 font-semibold">
             Welcome to 2026!
