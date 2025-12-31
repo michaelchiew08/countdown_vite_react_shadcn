@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year 2026 Countdown</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, 
+        hsl(258, 89%, 20%) 0%,
+        hsl(270, 95%, 25%) 25%,
+        hsl(255, 91%, 30%) 50%,
+        hsl(234, 89%, 25%) 75%,
+        hsl(258, 89%, 20%) 100%
+      );
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { text-shadow: 0 0 20px rgba(168, 130, 255, 0.5), 0 0 40px rgba(168, 130, 255, 0.3); }
+      50% { text-shadow: 0 0 30px rgba(168, 130, 255, 0.8), 0 0 60px rgba(168, 130, 255, 0.5), 0 0 80px rgba(200, 160, 255, 0.3); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orb-1 { top: 20%; left: 20%; width: 300px; height: 300px; background: rgba(200, 160, 255, 0.15); }
+    .orb-2 { bottom: 20%; right: 20%; width: 400px; height: 400px; background: rgba(180, 140, 255, 0.15); animation-delay: -3s; }
+    .orb-3 { top: 50%; left: 50%; width: 350px; height: 350px; background: rgba(150, 120, 255, 0.15); animation-delay: -1.5s; transform: translate(-50%, -50%); }
+
+    .content { position: relative; z-index: 10; text-align: center; }
+
+    .title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, hsl(255, 91%, 76%) 0%, hsl(270, 95%, 75%) 50%, hsl(234, 89%, 73%) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: pulse-glow 2s ease-in-out infinite;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      color: rgba(250, 245, 255, 0.7);
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      margin-bottom: 3rem;
+    }
+
+    .countdown {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .time-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .time-box {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(168, 130, 255, 0.3);
+      border-radius: 1rem;
+      padding: 2rem 3rem;
+      min-width: 160px;
+    }
+
+    .time-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(168, 130, 255, 0.2);
+      filter: blur(40px);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .time-value {
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 700;
+      font-family: 'IBM Plex Mono', monospace;
+      background: linear-gradient(135deg, hsl(255, 91%, 76%) 0%, hsl(270, 95%, 75%) 50%, hsl(234, 89%, 73%) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .time-label {
+      margin-top: 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(250, 245, 255, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      color: rgba(250, 245, 255, 0.5);
+      font-size: 1rem;
+    }
+
+    /* Celebration styles */
+    .celebration {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .celebration.active { display: block; }
+
+    .celebration-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: bounce 1s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .celebration-title {
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, hsl(255, 91%, 76%) 0%, hsl(270, 95%, 75%) 50%, hsl(234, 89%, 73%) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .celebration-subtitle {
+      font-size: clamp(2rem, 4vw, 4rem);
+      color: rgba(250, 245, 255, 0.9);
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="content" id="countdown-content">
+      <h1 class="title">New Year 2026</h1>
+      <p class="subtitle">Countdown to 2026 (MYT – Malaysia Time)</p>
+
+      <div class="countdown">
+        <div class="time-unit">
+          <div class="time-box">
+            <span class="time-value" id="days">000</span>
+          </div>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-unit">
+          <div class="time-box">
+            <span class="time-value" id="hours">00</span>
+          </div>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-unit">
+          <div class="time-box">
+            <span class="time-value" id="minutes">00</span>
+          </div>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-unit">
+          <div class="time-box">
+            <span class="time-value" id="seconds">00</span>
+          </div>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <p class="footer">January 1, 2026 • 00:00:00 • UTC+8</p>
+    </div>
+
+    <div class="celebration" id="celebration">
+      <canvas id="confetti-canvas"></canvas>
+      <div class="celebration-text">
+        <h2 class="celebration-title">🎉 Happy New Year! 🎉</h2>
+        <p class="celebration-subtitle">Welcome to 2026!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const targetDate = new Date('2026-01-01T00:00:00+08:00');
+    let hasCompleted = false;
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate.getTime() - now.getTime();
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '0';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        
+        if (!hasCompleted) {
+          hasCompleted = true;
+          startCelebration();
+        }
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    }
+
+    function startCelebration() {
+      document.getElementById('countdown-content').style.display = 'none';
+      document.getElementById('celebration').classList.add('active');
+      
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#a882ff', '#c4a0ff', '#9070ff', '#7050ff', '#ffd700', '#ff6b9d', '#00d4ff'];
+
+      for (let i = 0; i < 200; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 100,
+          w: 8 + Math.random() * 8,
+          h: 5 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: 2 + Math.random() * 3,
+          speedX: (Math.random() - 0.5) * 3,
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rotation += p.rotationSpeed;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+
+          if (p.y > canvas.height + 50) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+  </script>
+</body>
+</html>
