@@ -208,7 +208,7 @@ const Fireworks = ({ isActive }: { isActive: boolean }) => {
             Happy New Year! 🎉🎉
           </h2>
           <p className="text-2xl md:text-4xl text-primary-foreground mt-4 font-semibold">
-            Welcome to 2026!
+            Welcome to 2027!
           </p>
         </div>
       </div>
