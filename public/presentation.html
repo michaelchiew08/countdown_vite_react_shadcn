@@ -34,6 +34,61 @@
         linear-gradient(115deg, #25005f 0%, #25008b 42%, #101078 100%);
     }
 
+    /* Subtle, continuously drifting starfield */
+    .container {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .star-layer {
+      position: absolute;
+      inset: -320px 0 0;
+      z-index: 1;
+      pointer-events: none;
+      background-repeat: repeat;
+      will-change: background-position;
+    }
+
+    .stars-small {
+      opacity: 0.58;
+      background-image:
+        radial-gradient(1px 1px at 25px 35px, #fff 98%, transparent),
+        radial-gradient(1px 1px at 115px 175px, #d9d2ff 98%, transparent),
+        radial-gradient(1px 1px at 205px 85px, #fff 98%, transparent),
+        radial-gradient(1px 1px at 275px 235px, #c9c2ff 98%, transparent);
+      background-size: 320px 320px;
+      animation: star-drift 55s linear infinite;
+    }
+
+    .stars-medium {
+      opacity: 0.72;
+      background-image:
+        radial-gradient(1.6px 1.6px at 55px 70px, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 185px 210px, #e6ddff 98%, transparent),
+        radial-gradient(1.4px 1.4px at 285px 125px, #fff 98%, transparent);
+      background-size: 390px 390px;
+      animation: star-drift 85s linear infinite;
+    }
+
+    .stars-large {
+      opacity: 0.8;
+      background-image:
+        radial-gradient(2px 2px at 95px 115px, #fff 98%, transparent),
+        radial-gradient(1.8px 1.8px at 315px 285px, #d9d0ff 98%, transparent);
+      background-size: 520px 520px;
+      animation: star-drift 120s linear infinite;
+    }
+
+    @keyframes star-drift {
+      from { background-position: 0 0; }
+      to { background-position: 0 320px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .star-layer { animation: none; }
+    }
+
 
     @keyframes pulse-glow {
       0%, 100% {
@@ -256,6 +311,9 @@
 
 <body>
   <div class="container">
+    <div class="star-layer stars-small" aria-hidden="true"></div>
+    <div class="star-layer stars-medium" aria-hidden="true"></div>
+    <div class="star-layer stars-large" aria-hidden="true"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
