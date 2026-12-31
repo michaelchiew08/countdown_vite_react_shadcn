@@ -31,10 +31,10 @@ const Index = () => {
       <div className="relative z-10 flex flex-col items-center gap-8 md:gap-12">
         <div className="text-center">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gradient animate-pulse-glow mb-4">
-            New Year 2026
+            New Year 2027
           </h1>
           <p className="text-primary-foreground/70 text-lg md:text-xl font-medium tracking-wide">
-            Countdown to 2026 (MYT – Malaysia Time)
+            Countdown to 2027 (MYT – Malaysia Time)
           </p>
         </div>
 
@@ -42,7 +42,7 @@ const Index = () => {
 
         <div className="mt-4 text-center">
           <p className="text-primary-foreground/50 text-sm md:text-base">
-            January 1, 2026 • 00:00:00 • UTC+8
+            January 1, 2027 • 00:00:00 • UTC+8
           </p>
         </div>
 
