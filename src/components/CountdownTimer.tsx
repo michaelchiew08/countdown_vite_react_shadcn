@@ -18,8 +18,8 @@ const CountdownTimer = ({ onComplete }: CountdownTimerProps) => {
 
   useEffect(() => {
     const calculateTimeLeft = () => {
-      // Target: January 1, 2026, 00:00:00 MYT (UTC+8)
-      const targetDate = new Date('2026-01-01T00:00:00+08:00');
+      // Target: January 1, 2027, 00:00:00 MYT (UTC+8)
+      const targetDate = new Date('2027-01-01T00:00:00+08:00');
       const now = new Date();
       const difference = targetDate.getTime() - now.getTime();
 
